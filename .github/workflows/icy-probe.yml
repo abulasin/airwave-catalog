@@ -1,0 +1,48 @@
+# Checks which popular stations send song titles (ICY metadata): Actions > ICY probe > Run workflow.
+name: ICY probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: How many top stations to check
+        required: false
+        default: '40'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check song titles
+        env:
+          COUNT: ${{ inputs.count }}
+        run: |
+          curl -s -m 20 "https://de1.api.radio-browser.info/json/stations/topclick/$COUNT?hidebroken=true" > top.json
+          python3 - <<'PY'
+          import json, subprocess, re
+          ok = 0; total = 0
+          for s in json.load(open('top.json')):
+              u = s.get('url_resolved') or s.get('url')
+              if not u or s.get('hls') == 1 or '.m3u8' in u: continue
+              total += 1
+              subprocess.run(['bash','-c', f"curl -s -m 6 --http0.9 -H 'Icy-MetaData: 1' -D hdr.txt -o body.bin '{u}'"], capture_output=True)
+              hdr = open('hdr.txt', errors='replace').read() if __import__('os').path.exists('hdr.txt') else ''
+              status = hdr.split('\r\n')[0] if hdr else '(none)'
+              m = re.search(r'(?im)^icy-metaint:\s*(\d+)', hdr)
+              title = None
+              if m:
+                  mi = int(m.group(1)); b = open('body.bin','rb').read()
+                  if len(b) > mi:
+                      ln = b[mi]*16; meta = b[mi+1:mi+1+ln]
+                      t = re.search(rb"StreamTitle='(.*?)';", meta)
+                      title = t.group(1).decode('utf-8','replace') if t else ('(empty block)' if ln == 0 else '(no StreamTitle)')
+              if title and not title.startswith('('): ok += 1
+              print(f"{s['name'][:30]:30} | {status[:22]:22} | metaint {m.group(1) if m else '-':6} | {title}")
+              for f in ('hdr.txt','body.bin'):
+                  try: __import__('os').remove(f)
+                  except: pass
+          print(f"\n{ok} of {total} stations sent a title")
+          PY

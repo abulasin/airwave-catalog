@@ -28,9 +28,13 @@ jobs:
               u = s.get('url_resolved') or s.get('url')
               if not u or s.get('hls') == 1 or '.m3u8' in u: continue
               total += 1
-              subprocess.run(['bash','-c', f"curl -s -m 6 --http0.9 -H 'Icy-MetaData: 1' -D hdr.txt -o body.bin '{u}'"], capture_output=True)
+              subprocess.run(['bash','-c', f"curl -s -L -m 6 --http0.9 -H 'Icy-MetaData: 1' -D hdr.txt -o body.bin '{u}'"], capture_output=True)
               hdr = open('hdr.txt', errors='replace').read() if __import__('os').path.exists('hdr.txt') else ''
+              blocks = [b for b in hdr.split('\r\n\r\n') if b.strip()]
+              hdr = blocks[-1] if blocks else ''
               status = hdr.split('\r\n')[0] if hdr else '(none)'
+              ctype = (re.search(r'(?im)^content-type:\s*(\S+)', hdr) or [None,''])[1]
+              status = status[:15] + ' ' + ctype[:18]
               m = re.search(r'(?im)^icy-metaint:\s*(\d+)', hdr)
               title = None
               if m:
@@ -40,7 +44,7 @@ jobs:
                       t = re.search(rb"StreamTitle='(.*?)';", meta)
                       title = t.group(1).decode('utf-8','replace') if t else ('(empty block)' if ln == 0 else '(no StreamTitle)')
               if title and not title.startswith('('): ok += 1
-              print(f"{s['name'][:30]:30} | {status[:22]:22} | metaint {m.group(1) if m else '-':6} | {title}")
+              print(f"{s['name'][:28]:28} | {u[:45]:45} | {status[:36]:36} | metaint {m.group(1) if m else '-':6} | {title}")
               for f in ('hdr.txt','body.bin'):
                   try: __import__('os').remove(f)
                   except: pass

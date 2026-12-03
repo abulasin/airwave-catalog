@@ -154,13 +154,21 @@ function applyRemovals(rows, removals) {
   const ids = new Set(removals.ids ?? []);
   const names = new Set((removals.names ?? []).map(norm));
   const patterns = (removals.patterns ?? []).map((p) => new RegExp(p, 'i'));
-  let dropped = 0;
+  const keep = (removals.keep ?? []).map((p) => new RegExp(p, 'i'));
+  const badTags = new Set((removals.tags ?? []).map((t) => String(t).toLowerCase()));
+  const strip = (removals.stripTags ?? []).map((p) => new RegExp(p, 'i'));
+  const gone = [];
   const out = rows.filter((s) => {
-    const gone = ids.has(s.id) || names.has(norm(s.name)) || patterns.some((p) => p.test(s.name));
-    if (gone) dropped++;
-    return !gone;
+    const byPattern = patterns.some((p) => p.test(s.name)) && !keep.some((k) => k.test(s.name));
+    const drop = ids.has(s.id) || names.has(norm(s.name)) || byPattern || s.tags.some((t) => badTags.has(t));
+    if (drop) gone.push(`${s.name} (${s.countryCode || '?'})`);
+    else if (strip.length) s.tags = s.tags.filter((t) => !strip.some((p) => p.test(t)));
+    return !drop;
   });
-  log(`removals: ${dropped} station(s) left out`);
+  log(`removals: ${gone.length} station(s) left out`);
+  // Shown on the run's page in GitHub, so it is easy to see what the filter caught.
+  if (process.env.GITHUB_ACTIONS) console.log(`::notice title=Removed::${gone.join('; ').slice(0, 3900) || 'none'}`);
+  else for (const g of gone) log(`  removed: ${g}`);
   return out;
 }
 

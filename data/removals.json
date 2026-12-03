@@ -1,6 +1,32 @@
 {
-  "_help": "Stations to leave out of the catalog. `ids` are directory station UUIDs; `names` are exact names (case does not matter); `patterns` are regular expressions tested against the name. Use this for silent streams, duplicates and list-title entries that are not stations.",
+  "_help": "Stations to leave out of the catalog. `ids` are directory station UUIDs. `names` are exact names (case does not matter). `patterns` are regular expressions tested against the name (adult, hateful and troll names). `tags` drop a station that carries any of these genres. `keep` are name patterns that are never dropped by `patterns` (real bands and people). `stripTags` are genre patterns removed from stations that stay.",
   "ids": [],
-  "names": ["Radio Armisa"],
-  "patterns": []
+  "names": [
+    "A Dick Ted Radio",
+    "Radio Armisa",
+    "SENSUAL LOUNGE RADIO",
+    "Підсунути свиню"
+  ],
+  "patterns": [
+    "\\b(sex|sexy|porn\\w*|xxx|erotic\\w*|erotik\\w*|eroticos|hentai|nude|naked|milf|fetish\\w*|orgasm\\w*|horny|fuck\\w*|pussy|tits|slut\\w*|bitch\\w*|whore\\w*|nazi\\w*|hitler|1488|nigg\\w*|faggot\\w*|cunt\\w*|motherf\\w*|weed|420)\\b",
+    "секс|порн|эрот|хуй|хуё|пизд|ебат|ебан|ёбан|бляд|шлюх|пидор|підар|хохл|кацап|рашист"
+  ],
+  "tags": [
+    "erotic",
+    "erotica",
+    "erotik",
+    "bdsm",
+    "porn",
+    "xxx",
+    "hentai",
+    "sex",
+    "fetish",
+    "nsfw"
+  ],
+  "keep": [
+    "\\bsex pistols\\b"
+  ],
+  "stripTags": [
+    "fuck|shit|cunt|nigg|bitch"
+  ]
 }

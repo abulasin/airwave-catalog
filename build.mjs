@@ -65,15 +65,31 @@ async function fetchJson(url, timeoutMs = 120000) {
   }
 }
 
+const KNOWN_MIRRORS = ['de1.api.radio-browser.info', 'de2.api.radio-browser.info', 'fi1.api.radio-browser.info', 'nl1.api.radio-browser.info', 'at1.api.radio-browser.info'];
+
 async function mirrors() {
+  let found = [];
   try {
     const list = await fetchJson('https://all.api.radio-browser.info/json/servers', 15000);
-    const names = [...new Set(list.map((s) => s.name).filter((n) => typeof n === 'string' && n.endsWith('radio-browser.info')))];
-    if (names.length) return names.sort(() => Math.random() - 0.5);
+    found = list.map((s) => s.name).filter((n) => typeof n === 'string' && n.endsWith('radio-browser.info'));
   } catch (e) {
     log('mirror discovery failed:', e.message);
   }
-  return ['de1.api.radio-browser.info', 'de2.api.radio-browser.info', 'fi1.api.radio-browser.info', 'nl1.api.radio-browser.info', 'at1.api.radio-browser.info'];
+  // Discovered mirrors first (shuffled), then the known ones, so a single busy mirror is never the only choice.
+  return [...new Set([...found.sort(() => Math.random() - 0.5), ...KNOWN_MIRRORS])];
+}
+
+/** A busy mirror often answers 502 or 503 for a moment: try the same page a few more times before giving up on it. */
+async function fetchPage(url) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fetchJson(url);
+    } catch (e) {
+      if (attempt >= 3) throw e;
+      log(`  retrying in ${attempt * 10}s:`, e.message);
+      await new Promise((r) => setTimeout(r, attempt * 10000));
+    }
+  }
 }
 
 async function fetchExport() {
@@ -90,7 +106,7 @@ async function fetchExport() {
       log('downloading export from', host);
       const all = [];
       for (let offset = 0; ; offset += PAGE) {
-        const page = await fetchJson(`https://${host}/json/stations?hidebroken=true&order=stationuuid&limit=${PAGE}&offset=${offset}`);
+        const page = await fetchPage(`https://${host}/json/stations?hidebroken=true&order=stationuuid&limit=${PAGE}&offset=${offset}`);
         if (!Array.isArray(page)) throw new Error(`unexpected answer at offset ${offset}`);
         all.push(...page);
         if (page.length < PAGE) break;

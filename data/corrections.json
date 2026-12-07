@@ -298,6 +298,34 @@
       "name": "PJD2 102.7 FM Sint Maarten",
       "onlyIn": "AI",
       "country": "SX"
+    },
+    {
+      "name": "WRUU 107.5 FM",
+      "onlyIn": "GE",
+      "onlyPlace": "Georgia",
+      "country": "US",
+      "state": "Georgia"
+    },
+    {
+      "name": "KSPX Sparkx Radio Network",
+      "onlyIn": "GE",
+      "onlyPlace": "Georgia",
+      "country": "US",
+      "state": "Georgia"
+    },
+    {
+      "name": "Fresh Wave",
+      "onlyIn": "NL",
+      "onlyPlace": "Bonaire",
+      "country": "BQ",
+      "state": "Bonaire"
+    },
+    {
+      "name": "Radio Pangea",
+      "onlyIn": "EE",
+      "onlyPlace": "Cataluña",
+      "country": "ES",
+      "state": "Catalonia"
     }
   ]
 }

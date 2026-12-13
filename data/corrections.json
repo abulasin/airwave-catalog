@@ -302,14 +302,12 @@
     {
       "name": "WRUU 107.5 FM",
       "onlyIn": "GE",
-      "onlyPlace": "Georgia",
       "country": "US",
       "state": "Georgia"
     },
     {
       "name": "KSPX Sparkx Radio Network",
       "onlyIn": "GE",
-      "onlyPlace": "Georgia",
       "country": "US",
       "state": "Georgia"
     },
@@ -323,14 +321,12 @@
     {
       "name": "Radio Pangea",
       "onlyIn": "EE",
-      "onlyPlace": "Cataluña",
       "country": "ES",
       "state": "Catalonia"
     },
     {
       "name": "Radio Punjab",
       "onlyIn": "GE",
-      "onlyPlace": "Georgia",
       "country": "US",
       "state": "Georgia"
     },

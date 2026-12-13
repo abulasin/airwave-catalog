@@ -326,6 +326,20 @@
       "onlyPlace": "Cataluña",
       "country": "ES",
       "state": "Catalonia"
+    },
+    {
+      "name": "Radio Punjab",
+      "onlyIn": "GE",
+      "onlyPlace": "Georgia",
+      "country": "US",
+      "state": "Georgia"
+    },
+    {
+      "name": "South 93.5",
+      "onlyIn": "GE",
+      "onlyPlace": "Georgia",
+      "country": "US",
+      "state": "Georgia"
     }
   ]
 }

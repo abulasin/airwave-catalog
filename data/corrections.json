@@ -336,6 +336,34 @@
       "onlyPlace": "Georgia",
       "country": "US",
       "state": "Georgia"
+    },
+    {
+      "name": "Christmas FM Non-stop!",
+      "onlyIn": "FI",
+      "onlyPlace": "Sondrio",
+      "country": "IT",
+      "state": "Sondrio"
+    },
+    {
+      "name": "METAL ONLY - http://www.metal-only.de,METAL ONLY - http://www.metal-only.de - 24h Black Death Heavy Metal Rock und mehr!",
+      "onlyIn": "DE",
+      "onlyPlace": "Sankt Gallen",
+      "country": "CH",
+      "state": "St. Gallen"
+    },
+    {
+      "name": "S1lhoutte - Rock FM",
+      "onlyIn": "AS",
+      "onlyPlace": "Buckinghamshire",
+      "country": "GB",
+      "state": "Buckinghamshire"
+    },
+    {
+      "name": "Dr Dick's Dub Shack",
+      "onlyIn": "BM",
+      "onlyPlace": "Waikato",
+      "country": "NZ",
+      "state": "Waikato"
     }
   ]
 }
